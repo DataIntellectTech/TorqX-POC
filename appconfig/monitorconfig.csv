@@ -1,0 +1,4 @@
+family|metric|process|query|resultchecker|params|period|runtime
+datacount|tradecount|rdb1|{[p] count trade}|checkcount|`varname`count`cond!(`trade;0;`morethan)|0D00:01|0D00:00:01
+memory|heap|rdb1;hdb;stp1|{[p] .Q.w[]`heap}|checkcount|`varname`count`cond!(`heap;1000000000;`lessthan)|0D00:01|0D00:00:01
+subscribers|queuebytes|stp1;sctp1|{[p] sum each .z.W}|queuecheck|enlist[`count]!enlist 1000000|0D00:01|0D00:00:01

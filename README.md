@@ -82,7 +82,7 @@ waitq() { until q -q <<<"exit 0=@[hopen;(\`::$1:$TORQXCRED;500);0]" >/dev/null 2
 torqx.sh start discovery1; waitq 5307      # discovery first - every other process finds its peers through it (§9)
 torqx.sh start stp1; waitq 5311
 torqx.sh start sctp1; waitq 5312           # rdb1 subscribes to the chained segmented tickerplant (§12)
-for p in hdb loader1 feed1 rdb1 sortworker1 sortworker2 sort1 wdb1 idb1 housekeeping1; do torqx.sh start $p; done
+for p in hdb loader1 feed1 rdb1 sortworker1 sortworker2 sort1 wdb1 idb1 housekeeping1 monitor1; do torqx.sh start $p; done
 waitq 5304; torqx.sh start gateway1        # gateway last, once rdb1 answers - it registers its backends at startup
 torqx.sh status
 #> discovery1      discovery  up    pid=...
@@ -99,6 +99,7 @@ torqx.sh status
 #> sortworker2     sortworker up    pid=...
 #> idb1            idb        up    pid=...
 #> housekeeping1   housekeeping up    pid=...
+#> monitor1        monitor    up    pid=...
 #> gateway1        gateway    up    pid=...
 #> loader1         loader     down            # one-shot loader; exits after its run hook
 #> tickerlogreplay1 tickerlogreplay down       # run on demand (§13)
@@ -108,7 +109,7 @@ torqx.sh status
 aborted stays up. `torqx_init.q` sets `result` only once init completes, so ask each process for it:
 
 ```bash
-for p in 5307 5311 5312 5302 5303 5304 5305 5306 5309 5310; do
+for p in 5307 5311 5312 5302 5303 5304 5305 5306 5308 5309 5310; do
   q -q <<<"h:hopen\`::$p:$TORQXCRED; -1 \"$p \",string @[h;\"result\`procname\";\`INITFAILED]; exit 0"
 done
 #> 5307 discovery1
@@ -191,7 +192,12 @@ finds everything where they expect it.
 | Process behaviour | `code/processes/<proctype>.q` | built-ins are `di.*` **modules**; only app-specific procs are files |
 | Dependencies | implicit | explicit **`deps.toml`**, version-checked at startup (§8) |
 | Tickerplant | segmented (STP) | segmented (`stp1`, chained `sctp1`); classic TP by config (§12) |
-| Not yet built | monitor, reporter, filealerter, metrics, DQC/DQE, kill | — (deferred per plan) |
+| Not yet built | reporter, filealerter, metrics, DQC/DQE, kill | — (deferred per plan) |
+
+**monitor1 runs the checks in `appconfig/monitorconfig.csv`** (`di.torq.proc.monitor`): trade count on rdb1,
+heap size on rdb1, hdb and stp1, and subscriber queue sizes on stp1 and sctp1. Query them on port 5308 with
+`currentstatus 0Ni`. It also collects heartbeats from every process. Its `logmsg` table stays empty: no process
+publishes log messages yet.
 
 The `code/<proctype>/*.q` convention is preserved: `code/rdb/examplequeries.q` (the FSP's example
 `countbysym`/`hloc`) is auto-loaded into the rdb at startup, at root, exactly as TorQ's

@@ -1,5 +1,6 @@
 host,port,proctype,procname,startwithall,extras
 localhost,5307,discovery,discovery1,1,
+localhost,5308,monitor,monitor1,1,
 localhost,5300,tickerplant,tickerplant1,0,
 localhost,5301,chainedtp,chainedtp1,0,
 localhost,5311,segmentedtp,stp1,1,
