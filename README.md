@@ -196,8 +196,10 @@ finds everything where they expect it.
 
 **monitor1 runs the checks in `appconfig/monitorconfig.csv`** (`di.torq.proc.monitor`): trade count on rdb1,
 heap size on rdb1, hdb and stp1, and subscriber queue sizes on stp1 and sctp1. Query them on port 5308 with
-`currentstatus 0Ni`. It also collects heartbeats from every process. Its `logmsg` table stays empty: no process
-publishes log messages yet.
+`currentstatus 0Ni`. It also collects heartbeats from every process except the segmented tickerplants:
+`select from .m.di.0torq.0heartbeat.hb`. Checks added over IPC with `addcheck` are lost on restart unless
+`configstored` is set, e.g. `torqx.sh start monitor1 -configstored monitorstored`. Its `logmsg` table stays
+empty: no process publishes log messages yet.
 
 The `code/<proctype>/*.q` convention is preserved: `code/rdb/examplequeries.q` (the FSP's example
 `countbysym`/`hloc`) is auto-loaded into the rdb at startup, at root, exactly as TorQ's
