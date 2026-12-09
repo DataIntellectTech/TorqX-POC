@@ -58,7 +58,7 @@ On startup it replays the tickerplant's logs for `trade` and `quote` only, oldes
 | All tables saved at end of day | `reloadenabled` in [rdb1.q](appconfig/settings/rdb1.q); the WDB is the only HDB writer |
 | `ohlc` updated at end of day | `postreplay` in [wdb1.q](appconfig/settings/wdb1.q), [ohlc.q](code/wdb/ohlc.q) |
 
-The day rolls at midnight UTC, the di.eodtime default. To change it, add an `eodtime` section to `stp1.q`.
+The day rolls at midnight UTC, the di.eodtime default. To change it, set `rolltimeoffset` (for example `rolltimeoffset:0D17:00`) and, if needed, `rolltimezone` at the top level of [stp1.q](appconfig/settings/stp1.q); an `eodtime` section is ignored.
 
 ## Run
 
