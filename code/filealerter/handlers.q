@@ -4,6 +4,9 @@
 
 fa:use`di.torq.proc.filealerter;
 
+/ the drop and done directories named in appconfig/filealerter.csv; find and the move fail without them
+{system "mkdir -p ",getenv[`TORQXDATAHOME],x} each ("/filealerter/in";"/filealerter/done");
+
 / a trades csv with the trade schema's columns after time (sym,price,size,stop,cond,ex,side) -> stp1;
 / the tickerplant stamps time, as it does for feed1
 loadtrades:{[path;file]
