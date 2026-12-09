@@ -1,5 +1,5 @@
-host,port,proctype,procname
-localhost,5401,segmentedtp,stp1
+host,port,proctype,procname,extras
+localhost,5401,segmentedtp,stp1,-t 50
 localhost,5402,hdb,hdb1
 localhost,5403,rdb,rdb1
 localhost,5404,wdb,wdb1

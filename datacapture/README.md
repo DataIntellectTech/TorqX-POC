@@ -52,7 +52,7 @@ On startup it replays the tickerplant's logs for `trade` and `quote` only, oldes
 |---|---|
 | Log files per hour and per table | `stplgmultilog`, `stplgmultilogperiod` in [stp1.q](appconfig/settings/stp1.q) |
 | Memory batch mode | `stplgbatchmode` in [stp1.q](appconfig/settings/stp1.q) |
-| Publish every 50ms | `QCMD` in [setenv.sh](setenv.sh) |
+| Publish every 50ms | `-t 50` in the `extras` column of [process.csv](appconfig/process.csv) |
 | `trade` and `quote` in the RDB only | `subscribeto` in [rdb1.q](appconfig/settings/rdb1.q), `numtab` in [wdb1.q](appconfig/settings/wdb1.q) |
 | `orders` and `depth` in the IDB within 5 seconds | `settimer`, `numtab` in [wdb1.q](appconfig/settings/wdb1.q) |
 | All tables saved at end of day | `reloadenabled` in [rdb1.q](appconfig/settings/rdb1.q); the WDB is the only HDB writer |
@@ -62,7 +62,7 @@ The day rolls at midnight UTC, the di.eodtime default. To change it, add an `eod
 
 ## Run
 
-`setenv.sh` expects a checkout of kdbx-modules `main`, at or after `2647306`, at `../../kdbx-main`. Edit `TORQXHOME` if yours is elsewhere.
+`setenv.sh` expects a checkout of kdbx-modules `main`, at or after `ae5c346`, at `../../kdbx-main`. If yours is elsewhere, set `TORQXHOME` to it before sourcing `setenv.sh`.
 
 ```bash
 source ./setenv.sh
@@ -205,6 +205,16 @@ q test/lvc.q -q </dev/null
 ```
 ok
 ok
+```
+
+## After a tickerplant restart
+
+Restart the subscribers too. They resubscribe to a restarted tickerplant without replaying its logs, so a row published before they reconnect is missed until they restart:
+
+```bash
+torqx.sh restart rdb1
+torqx.sh restart wdb1
+torqx.sh restart lvc1
 ```
 
 ## Stop and clean up
