@@ -138,7 +138,7 @@ publish:{[]
 **Dependency contracts:**
 - `log`: `` `info`warn`error ``, each `{[ctx;msg]}`.
 - `timer` (di.timer): `addjob[id;func;params;period;mode;opts]`, `deletejobs`, `enablejobs`, `disablejobs`, `getactivejobs`.
-  - **Period is whole seconds**, so the TorQ-style 200ms cadence isn't possible.
+  - **Period is a timespan**; jobs run at most once per di.timer tick: `cycletime` (100ms) unless the process was started with `-t`.
   - Modes: 1h = after the scheduled start, 2h = after the actual start, 3h = after the end.
 - `handlers`: `register[event;phase;nm;pri;func]`, `remove[event;phase;nm]`, `list[event]`. Never assign `.z.*` directly.
 - `servers`:
