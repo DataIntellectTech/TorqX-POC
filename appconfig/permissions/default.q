@@ -20,10 +20,6 @@ pm[`addtogroup][`torqx;`systemuser];
 / torqx is also a superuser, for the same reason TorQ makes its gateway an `administrator`
 / ("it cannot properly permission without total access", TorQ config/permissions/default.q
 / l.111): some framework calls are expressions the model cannot express a narrow grant for.
-/ The idb's read of the wdb is the clearest case - TorQ's idb.q l.70 and di.torq.proc.idb both
-/ send (each;value;`.wdb.savedir`...), and the check falls to `$string(first e)`, which for a
-/ .q keyword is the lambda's source (`k){x'y}`) rather than `each`. No grant can match it, so
-/ the systemuser grants in the framework tier are not sufficient on their own.
 / Least privilege is demonstrated by the `trader` user below, not by this one.
 pm[`addrole][`superuser;"unrestricted - see the comment above"];
 pm[`grantfunction][pm`ALL;`superuser;{1b}];
