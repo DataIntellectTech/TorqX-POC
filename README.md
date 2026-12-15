@@ -115,12 +115,10 @@ done
 #> 5311 stp1  ...
 ```
 
-A backend that comes up after the gateway (a restarted rdb, say) is not routed to until the
-gateway re-registers its backends. Refresh it by hand:
-
-```bash
-q -q <<<'h:hopen`$"::5306:",getenv`TORQXCRED; h(`.gw.reload;`reloadend); exit 0'
-```
+A backend that comes up after the gateway (a restarted rdb, say) is registered with the gateway
+automatically once the gateway reconnects to it, which it tries every `retry` (10s here, set in
+`appconfig/settings/default.toml`; di.torq's default is 5 minutes). Queries sent after that reach it;
+nothing needs to be sent by hand.
 
 > **Shared hosts: `TORQXSTACKID` must be unique per user.** `torqx.sh` keys both its liveness
 > check and its log paths (`/tmp/torqx_<stackid>_<procname>.log`) on it, so two people running
@@ -191,7 +189,7 @@ finds everything where they expect it.
 | Process behaviour | `code/processes/<proctype>.q` | built-ins are `di.*` **modules**; only app-specific procs are files |
 | Dependencies | implicit | explicit **`deps.toml`**, version-checked at startup (§8) |
 | Tickerplant | segmented (STP) | segmented (`stp1`, chained `sctp1`); classic TP by config (§12) |
-| Not yet built | monitor, reporter, filealerter, metrics, DQC/DQE, kill | — (deferred per plan) |
+| Not yet built | metrics, DQC/DQE, kill | — (deferred per plan); monitor, reporter and filealerter are built-in process types (this stack runs `filealerter1`) |
 
 The `code/<proctype>/*.q` convention is preserved: `code/rdb/examplequeries.q` (the FSP's example
 `countbysym`/`hloc`) is auto-loaded into the rdb at startup, at root, exactly as TorQ's
@@ -493,7 +491,8 @@ torqx.sh status rdb1
 #> rdb1            rdb        up    pid=...
 ```
 
-The restarted rdb1 comes up after the gateway, so refresh the gateway's backends (§1) before querying it.
+The restarted rdb1 comes up after the gateway, so give the gateway one `retry` (10s) to reconnect to it before
+querying it through the gateway (§1).
 
 (A missing module reports `... requires minimum version X, not found`; a missing `deps.toml`
 altogether is a silent no-op — the whole feature is opt-in.)
