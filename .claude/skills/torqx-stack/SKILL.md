@@ -99,7 +99,7 @@ Write them as `torqx-app` shows (`code/processes/<proctype>.q`, a `\d .<proctype
 
 `appconfig/monitorconfig.csv` is pipe-separated: `family|metric|process|query|resultchecker|params|period|runtime`. The built-in checkers are `checkcount`, `queuecheck`, `truefalse` and `resulttrue`; see `di/torq/proc/monitor/monitor.md`.
 
-- **monitor 0.1.0 doesn't log a failed check;** it only writes `checkstatus`. To get alerts in the log, wrap a built-in checker in app code (`code/monitor/`) that calls it and logs failures at error level.
+- **The monitor doesn't log a failed check;** it only writes `checkstatus`. To get alerts in the log, wrap a built-in checker in app code (`code/monitor/`) that calls it and logs failures at error level.
 - A dead process is noticed through heartbeats. For alerts within seconds, lower `heartbeatpublishinterval` and `heartbeatcheckinterval` (defaults 30s and 10s).
 
 ## Starting the stack
