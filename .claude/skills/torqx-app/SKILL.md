@@ -64,7 +64,7 @@ Run from the app directory (it sources `./setenv.sh`, or `$SETENV`):
 
 - Each process runs as `QINIT=$TORQXHOME/di/torq/bin/torqx_init.q q -torqxstackid ID -proctype T -procname N [-p PORT] ...`. Its launcher log is `$TORQXLOGDIR/torqx_<stackid>_<procname>.log`.
 - **`status` only checks the pid**, so a process whose `init` aborted can still show as up. To confirm a process really started, query it: `result` is defined only once `di.torq.init` has finished.
-- Start order: discovery → tickerplant → chainedtp → the rest → gateway last. A backend that starts after the gateway needs ``h(`.gw.reload;`reloadend)`` on the gateway.
+- Start order: discovery → tickerplant → chainedtp → the rest → gateway last. A backend that starts after the gateway is registered automatically once the gateway connects to it, within `retry` (default 5 minutes).
 
 ## Startup (`torqx_init.q` → `di.torq.init[proctype;procname;overrides]`)
 
@@ -96,7 +96,7 @@ Run from the app directory (it sources `./setenv.sh`, or `$SETENV`):
 - **No symbols:** they arrive as strings. Normalise at the point of use: `assym:{[x] $[11h=abs type x;x;`$x]}`, and `asstring` likewise. Don't `enlist` a string separator.
 - **No timespans/datetimes:** write `"0D00:00:10"` as a string, or seconds, and convert in code.
 - **No inline tables, dotted keys or `[[arrays]]`.**
-- **`rolltimeoffset`:** a timespan TOML can't express. Use a `.q` settings file.
+- **`rolltimeoffset`:** TOML has no timespan, so write it as a string (`rolltimeoffset = "0D17:00:00"`); the tickerplants and the gateway convert it.
 
 ## Custom process types (`code/processes/<proctype>.q`)
 
