@@ -1,0 +1,24 @@
+$ q tests/hist.q -q
+2026.12.15D22:00:24.020501247 gateway trades for trade date 2026.12.15: 13032, hdb query answered by hdb1
+$ torqx.sh stop hdb1
+Tue Dec 15 22:00:24 UTC 2026
+stopping hdb1 (pid 104043)...
+$ new lines in the monitor log (logs/torqx_fxcapture-dexter_monitor1.log)
+2026.12.15D22:00:28.607921414 [WARN] [runcheck] no handle connection to hdb1 for checkid 5
+2026.12.15D22:00:30.308026649 [ERROR] [alert] ALERT process.up on hdb1: no handle connection
+2026.12.15D22:00:31.607933964 [INFO] [heartbeat] processtype hdb, processname hdb1 has not heartbeated since 2026.12.15D22:00:23.800152878 and has status WARNING
+2026.12.15D22:00:36.707993854 [ERROR] [heartbeat] processtype hdb, processname hdb1 has not heartbeated since 2026.12.15D22:00:23.800152878 and has status ERROR
+$ monitor: checkstatus for hdb1
+checkid family  metric process status result                
+------------------------------------------------------------
+5       process up     hdb1    0      "no handle connection"
+procname time                          warning error
+----------------------------------------------------
+hdb1     2026.12.15D22:00:23.800152878 1       1    
+$ q tests/hist.q -q   # history while hdb1 is down
+2026.12.15D22:00:37.056081942 gateway trades for trade date 2026.12.15: 13032, hdb query answered by hdb2
+2026.12.15D22:00:40.072066935 gateway trades for trade date 2026.12.15: 13032, hdb query answered by hdb2
+2026.12.15D22:00:43.089537003 gateway trades for trade date 2026.12.15: 13032, hdb query answered by hdb2
+$ torqx.sh start hdb1
+starting hdb1 (hdb)... log: /home/dexter/tickdemo-final/fxcapture/logs/torqx_fxcapture-dexter_hdb1.log
+2026.12.15D22:01:10.306531771 [INFO] [alert] recovered process.up on hdb1

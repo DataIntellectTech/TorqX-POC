@@ -1,0 +1,9 @@
+'2026.12.16T05:44:05.717 type
+  [2]  /home/dexter/tickdemo-final/fxcapture/tests/flow.q:5: disk:w"{[d] {[d;t] $[()~key p:` sv d,t,`;0;count get p]}[d] each `trade`quote} ` sv hsym[`$.wdb.savedir],`$string .wdb.currentpartition";
+                                                                  ^
+2026.12.15D21:45:09.216579702 tp msgs 1772 | chainedtp msgs 1087 | rdb trade/quote 890 2928 | wdb in memory 890 2928 on disk 0 0 | rte bars 40 pairs 20
+2026.12.15D21:46:12.923666235 tp msgs 3482 | chainedtp msgs 2142 | rdb trade/quote 1827 5885 | wdb in memory 1827 496 on disk 0 5389 | rte bars 60 pairs 20
+2026.12.15D21:47:14.770194452 tp msgs 5160 | chainedtp msgs 3198 | rdb trade/quote 2703 8693 | wdb in memory 590 3304 on disk 2113 5389 | rte bars 80 pairs 20
+2026.12.15D21:48:18.377401911 tp msgs 6847 | chainedtp msgs 4252 | rdb trade/quote 3577 11564 | wdb in memory 1464 1146 on disk 2113 10418 | rte bars 100 pairs 20
+2026.12.15D21:49:21.996863856 tp msgs 8554 | chainedtp msgs 5301 | rdb trade/quote 4523 14494 | wdb in memory 276 4076 on disk 4247 10418 | rte bars 120 pairs 20
+2026.12.15D21:50:25.908167425 tp msgs 10209 | chainedtp msgs 6320 | rdb trade/quote 5371 17316 | wdb in memory 1124 1834 on disk 4247 15482 | rte bars 140 pairs 20

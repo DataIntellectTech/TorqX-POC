@@ -1,0 +1,6 @@
+# rte1: the real-time engine, subscribed through chainedtp1
+tickerplanttypes = "chainedtp"
+connections = ["chainedtp"]
+tpwaittimeout = 60000
+barsize = "0D00:01:00"        # bar width
+spreadwindow = "0D00:05:00"   # trailing window of the average spread

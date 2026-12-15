@@ -1,0 +1,122 @@
+$ bin/fx.sh status
+PROCESS       PROCTYPE     STATUS  PID     PORT   
+tickerplant1  tickerplant  up      103973  31700  
+chainedtp1    chainedtp    up      104009  31701  
+hdb1          hdb          up      127947  31702  
+hdb2          hdb          up      104079  31703  
+rdb1          rdb          up      106266  31704  
+wdb1          wdb          up      104151  31705  
+rte1          rte          up      106317  31706  
+feed1         feed         up      104225  31707  
+gateway1      gateway      up      104261  31708  
+monitor1      monitor      up      104303  31709  
+
+PROCESS        PORT   ANSWERS
+tickerplant1   31700  yes
+chainedtp1     31701  yes
+hdb1           31702  yes
+hdb2           31703  yes
+rdb1           31704  yes
+wdb1           31705  yes
+rte1           31706  yes
+feed1          31707  yes
+gateway1       31708  yes
+monitor1       31709  yes
+
+$ monitor checkstatus
+checkid family    metric   process      status lastrun                       result
+-----------------------------------------------------------------------------------
+1       process   up       tickerplant1 1      2026.12.15D22:01:49.530523537 ""    
+2       process   up       chainedtp1   1      2026.12.15D22:01:49.530545238 ""    
+3       process   up       rdb1         1      2026.12.15D22:01:53.730423466 ""    
+4       process   up       wdb1         1      2026.12.15D22:01:49.530561315 ""    
+5       process   up       hdb1         1      2026.12.15D22:01:53.730444896 ""    
+6       process   up       hdb2         1      2026.12.15D22:01:49.530576205 ""    
+7       process   up       rte1         1      2026.12.15D22:01:53.730456043 ""    
+8       process   up       feed1        1      2026.12.15D22:01:49.530591790 ""    
+9       process   up       gateway1     1      2026.12.15D22:01:49.530606716 ""    
+10      latency   feedtotp rdb1         1      2026.12.15D22:01:53.730466402 ""    
+11      staleness pairs    rdb1         1      2026.12.15D22:01:53.730475992 ""    
+
+$ grep -h "ALERT\|recovered" logs/torqx_${TORQXSTACKID}_monitor1.log
+2026.12.15D21:44:34.336853360 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1760 but should be less than 1000
+2026.12.15D21:44:46.337121743 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:45:06.300204528 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1798 but should be less than 1000
+2026.12.15D21:45:18.300201366 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:45:40.311501931 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1839 but should be less than 1000
+2026.12.15D21:45:50.311216815 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:46:12.293586445 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1922 but should be less than 1000
+2026.12.15D21:46:22.293076251 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:46:44.325860317 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1861 but should be less than 1000
+2026.12.15D21:46:54.325372320 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:47:26.313462712 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1837 but should be less than 1000
+2026.12.15D21:47:36.313351809 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:47:58.318083321 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1853 but should be less than 1000
+2026.12.15D21:48:08.318442296 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:48:30.319551834 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1813 but should be less than 1000
+2026.12.15D21:48:42.319410535 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:49:02.323171596 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1853 but should be less than 1000
+2026.12.15D21:49:14.323153190 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:50:18.320779841 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1775 but should be less than 1000
+2026.12.15D21:50:28.319938841 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:50:43.208995813 [ERROR] [alert] ALERT process.up on rdb1: no handle connection
+2026.12.15D21:50:43.209002518 [ERROR] [alert] ALERT process.up on rte1: no handle connection
+2026.12.15D21:50:50.308684686 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1811 but should be less than 1000
+2026.12.15D21:51:00.308581759 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:51:04.309084501 [INFO] [alert] recovered process.up on rdb1
+2026.12.15D21:51:04.309106704 [INFO] [alert] recovered process.up on rte1
+2026.12.15D21:51:22.292177011 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1818 but should be less than 1000
+2026.12.15D21:51:32.292043034 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:51:54.282710483 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1835 but should be less than 1000
+2026.12.15D21:52:04.283015070 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:52:26.263806762 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1819 but should be less than 1000
+2026.12.15D21:52:38.264064681 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:53:10.259738436 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1842 but should be less than 1000
+2026.12.15D21:53:20.259199403 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:53:42.255502312 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1826 but should be less than 1000
+2026.12.15D21:53:52.255760229 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:54:14.351162589 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1835 but should be less than 1000
+2026.12.15D21:54:24.351586969 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:54:46.339216343 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1829 but should be less than 1000
+2026.12.15D21:54:56.339454163 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:55:18.339157606 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1835 but should be less than 1000
+2026.12.15D21:55:28.339721519 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:56:00.352976661 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1861 but should be less than 1000
+2026.12.15D21:56:12.353042080 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:56:34.269884293 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1844 but should be less than 1000
+2026.12.15D21:56:44.270438747 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:57:06.304623804 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1983 but should be less than 1000
+2026.12.15D21:57:16.304371295 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:57:38.318811985 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1922 but should be less than 1000
+2026.12.15D21:57:48.319419888 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:58:52.276043580 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1827 but should be less than 1000
+2026.12.15D21:59:02.275695553 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:59:24.307369594 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1860 but should be less than 1000
+2026.12.15D21:59:36.307402473 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D21:59:58.279159201 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1912 but should be less than 1000
+2026.12.15D22:00:08.279046693 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D22:00:30.308026649 [ERROR] [alert] ALERT process.up on hdb1: no handle connection
+2026.12.15D22:00:30.308048913 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1878 but should be less than 1000
+2026.12.15D22:00:40.307551942 [INFO] [alert] recovered latency.feedtotp on rdb1
+2026.12.15D22:01:10.306531771 [INFO] [alert] recovered process.up on hdb1
+2026.12.15D22:01:44.330060565 [ERROR] [alert] ALERT latency.feedtotp on rdb1: variable latencyms has count of 1871 but should be less than 1000
+2026.12.15D22:01:54.330290532 [INFO] [alert] recovered latency.feedtotp on rdb1
+
+$ ls hdb hdb/dailysummary
+hdb:
+2026.12.15
+dailysummary
+sym
+
+hdb/dailysummary:
+avgspread
+close
+date
+high
+low
+open
+quotecount
+sym
+tradecount
+volume
+vwap

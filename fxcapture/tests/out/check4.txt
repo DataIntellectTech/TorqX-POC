@@ -1,0 +1,35 @@
+$ q tests/span.q -q 20
+getdata from 2026.12.15D21:40:00.000000000 to 2026.12.15D22:00:13.187311188, across the roll at 2026.12.15D22:00:00.000000000
+trade: gateway rows 13215, tickerplant log rows 13215, duplicates 0, identical to the log: 1
+trade: rows per date `s#2026.12.15 2026.12.16!13032 183
+trade: every row on the right trade date: 1
+quote: gateway rows 43404, tickerplant log rows 43404, duplicates 0, identical to the log: 1
+quote: rows per date `s#2026.12.15 2026.12.16!42848 556
+quote: every row on the right trade date: 1
+
+$ q tests/span.q -q 20   # again, 2 minutes after the roll
+getdata from 2026.12.15D21:40:00.000000000 to 2026.12.15D22:01:30.755679082, across the roll at 2026.12.15D22:00:00.000000000
+trade: gateway rows 14293, tickerplant log rows 14293, duplicates 0, identical to the log: 1
+trade: rows per date `s#2026.12.15 2026.12.16!13032 1261
+trade: every row on the right trade date: 1
+quote: gateway rows 46861, tickerplant log rows 46861, duplicates 0, identical to the log: 1
+quote: rows per date `s#2026.12.15 2026.12.16!42848 4013
+quote: every row on the right trade date: 1
+
+$ gateway: .fx.getdata by FX trade date, and the bars from the real-time engine
+date      | trades volume      vwap    
+----------| ---------------------------
+2026.12.15| 13032  12967319019 38.63194
+2026.12.16| 1279   1217396756  40.83708
+sym   | n  hi      
+------| -----------
+EURUSD| 63 1.08493 
+USDJPY| 71 151.3752
+sym    time                         | open    high    low     close   volume   tradecount vwap     turnover    
+------------------------------------| -------------------------------------------------------------------------
+EURUSD 2026.12.15D22:00:00.000000000| 1.08476 1.08476 1.08464 1.08472 51766372 41         1.084711 5.615153e+07
+EURUSD 2026.12.15D22:01:00.000000000| 1.08477 1.08493 1.08477 1.08493 24415258 22         1.084848 2.648684e+07
+sym   | time                          bid      ask      spread  avgspread   
+------| --------------------------------------------------------------------
+EURUSD| 2026.12.15D22:01:32.322296935 1.08491  1.08496  5e-05   4.564815e-05
+USDJPY| 2026.12.15D22:01:32.621519916 151.3259 151.3321 0.00621 0.006385354 

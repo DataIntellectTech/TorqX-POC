@@ -1,0 +1,18 @@
+# wdb1: writes trade and quote to wdb/ through the day so memory stays bounded, then at end of day
+# sorts the partition, moves it into hdb/, builds the daily summary (postreplay, wdb1.q) and
+# reloads both hdbs, then rdb1
+mode = "saveandsort"
+tickerplanttypes = "tickerplant"
+hdbtypes = "hdb"
+rdbtypes = "rdb"
+gatewaytypes = "gateway"
+savedir = "wdb"
+hdbdir = "hdb"
+replaylog = true
+settimer = 10
+reloadorder = "hdb rdb"
+
+# rows held in memory before a table is flushed to wdb/ (numtab beats numrows for trade and quote)
+[numtab]
+trade = 2000
+quote = 5000

@@ -1,0 +1,4 @@
+family|metric|process|query|resultchecker|params|period|runtime
+process|up|tickerplant1;chainedtp1;rdb1;wdb1;hdb1;hdb2;rte1;feed1;gateway1|{[p] 1b}|truefalse|`varname`cond!(`up;`true)|0D00:00:05|0D00:00:01
+latency|feedtotp|rdb1|{[p] .fx.maxlatency p`window}|checkcount|`varname`count`cond`window!(`latencyms;1000;`lessthan;0D00:00:10)|0D00:00:10|0D00:00:01
+staleness|pairs|rdb1|{[p] .fx.stalepairs p`age}|nonelisted|`varname`age!(`stalepairs;0D00:01:00)|0D00:00:10|0D00:00:01

@@ -1,0 +1,7 @@
+# rdb1: today's trades and quotes in memory; replays tickerplant1's log on restart. wdb1 owns the
+# end-of-day write, so the rdb keeps the day until wdb1 has saved it (reloadenabled)
+tickerplanttypes = "tickerplant"
+hdbtypes = "hdb"
+hdbdir = "hdb"
+replaylog = true
+reloadenabled = true

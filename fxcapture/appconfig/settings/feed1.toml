@@ -1,0 +1,21 @@
+# feed1: mock FX feed. di.simtick simulates each pair a chunk at a time; rows are published to the
+# tickerplant as their exchange time passes
+connections = ["tickerplant"]
+waittimeout = 60000
+publishinterval = "0D00:00:00.050"   # how often rows whose exchange time has passed are sent
+chunk = "0D00:10:00"                 # how far ahead each pair is simulated
+syms = ["EURUSD", "USDJPY", "GBPUSD", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD", "EURGBP", "EURJPY", "GBPJPY", "EURCHF", "AUDJPY", "EURAUD", "EURCAD", "GBPCHF", "CADJPY", "AUDNZD", "USDSGD", "USDHKD", "USDNOK"]
+prices = [1.0850, 151.20, 1.2650, 0.6550, 1.3600, 0.8850, 0.6050, 0.8580, 164.10, 191.30, 0.9600, 99.10, 1.6560, 1.4750, 1.1190, 111.20, 1.0830, 1.3450, 7.8100, 10.6500]
+
+# di.simtick parameters (see kdbx-modules/di/simtick); one simulated session per chunk, flat intraday shape
+[sim]
+baseintensity = 0.5     # trades per second per pair, before Hawkes excitation
+alpha = 0.3
+beta = 1.0
+vol = 0.08              # annualised volatility
+avgqty = 1000000        # average trade size
+qtyvol = 0.8
+basespread = 0.00004    # bid-ask spread as a fraction of price
+pretradeoffset = 50     # ms a quote leads its trade
+quoteupdaterate = 2.0   # quote updates per second between trades
+avgquotesize = 1000000

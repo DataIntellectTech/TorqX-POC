@@ -1,0 +1,21 @@
+# fxcapture app defaults, read by every process
+
+# FX trading day: it starts at 17:00 New York and is labelled by the date it ends on, so the
+# session that opens at 17:00 New York on D-1 is trade date D. A negative offset rolls at
+# 17:00 New York and labels the day by its end date. The tickerplants, the wdb, the gateway
+# (getdata routing) and anything using di.eodtime read these three settings.
+rolltimezone = "America/New_York"
+datatimezone = "GMT"            # the tickerplant stamps time in UTC
+rolltimeoffset = "-0D07:00:00"
+
+# resubscribe after a tickerplant restart; retry dead connections every 10s
+autoreconnect = true
+retry = "0D00:00:10"
+hopentimeout = 500
+
+# heartbeats every 5s, so the monitor sees a dead process within ~10s (defaults 30s / 10s)
+heartbeatpublishinterval = 5
+heartbeatcheckinterval = 5
+
+# keep timer jobs out of the query logs
+timerlogcall = false

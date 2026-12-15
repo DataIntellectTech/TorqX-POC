@@ -1,0 +1,35 @@
+$ bin/fx.sh stop
+stopping tickerplant1 (pid 103973)...
+chainedtp1 is not running
+stopping hdb1 (pid 127947)...
+stopping hdb2 (pid 104079)...
+stopping rdb1 (pid 106266)...
+stopping wdb1 (pid 104151)...
+stopping rte1 (pid 106317)...
+stopping feed1 (pid 130851)...
+stopping gateway1 (pid 104261)...
+stopping monitor1 (pid 104303)...
+$ bin/fx.sh status
+PROCESS       PROCTYPE     STATUS  PID  PORT   
+tickerplant1  tickerplant  down    -    31700  
+chainedtp1    chainedtp    down    -    31701  
+hdb1          hdb          down    -    31702  
+hdb2          hdb          down    -    31703  
+rdb1          rdb          down    -    31704  
+wdb1          wdb          down    -    31705  
+rte1          rte          down    -    31706  
+feed1         feed         down    -    31707  
+gateway1      gateway      down    -    31708  
+monitor1      monitor      down    -    31709  
+
+PROCESS        PORT   ANSWERS
+tickerplant1   31700  no
+chainedtp1     31701  no
+hdb1           31702  no
+hdb2           31703  no
+rdb1           31704  no
+wdb1           31705  no
+rte1           31706  no
+feed1          31707  no
+gateway1       31708  no
+monitor1       31709  no

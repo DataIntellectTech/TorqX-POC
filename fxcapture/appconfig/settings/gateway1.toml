@@ -1,0 +1,5 @@
+# gateway1: the one place users query. getdata routes by time across rdb1 (today) and the hdbs
+# (history); rte1 serves the real-time bars and spreads
+backendtypes = "rdb hdb rte"
+startupdeps = "rdb hdb"
+synccallsallowed = true

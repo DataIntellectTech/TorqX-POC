@@ -1,0 +1,3 @@
+# monitor1: checks from appconfig/monitorconfig.csv; failed checks are logged as alerts by code/monitor
+runcheckinterval = "0D00:00:02"
+lagtime = "0D00:00:20"

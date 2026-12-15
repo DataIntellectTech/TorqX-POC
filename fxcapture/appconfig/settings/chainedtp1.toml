@@ -1,0 +1,10 @@
+# chainedtp1: fans the tickerplant out to the real-time engine, so analytics never load tickerplant1.
+# Tick by tick, with its own log for its subscribers to replay. On a restart it clears that log and
+# rebuilds it from tickerplant1's log (replay), so the log is always the whole day.
+tickerplantname = "tickerplant1"
+pubinterval = "0D00:00:00"
+createlogfile = true
+logdir = "tplog"
+clearlogonsubscription = true
+replay = true
+connections = ["tickerplant"]

@@ -1,0 +1,68 @@
+$ ls -l logs/
+ 
+67410 querylog_feed1_2026.12.15.log
+220231 querylog_gateway1_2026.12.15.log
+153706 querylog_hdb1_2026.12.15.log
+157647 querylog_hdb2_2026.12.15.log
+635748 querylog_monitor1_2026.12.15.log
+1646724 querylog_rdb1_2026.12.15.log
+153469 querylog_rte1_2026.12.15.log
+79475 querylog_wdb1_2026.12.15.log
+2175 torqx_fxcapture-dexter_chainedtp1.log
+1577 torqx_fxcapture-dexter_feed1.log
+9309 torqx_fxcapture-dexter_gateway1.log
+3007 torqx_fxcapture-dexter_hdb1.log
+1543 torqx_fxcapture-dexter_hdb2.log
+10650 torqx_fxcapture-dexter_monitor1.log
+5436 torqx_fxcapture-dexter_rdb1.log
+4548 torqx_fxcapture-dexter_rte1.log
+1591 torqx_fxcapture-dexter_tickerplant1.log
+15065 torqx_fxcapture-dexter_wdb1.log
+
+$ wc -l logs/*
+    356 logs/querylog_feed1_2026.12.15.log
+    493 logs/querylog_gateway1_2026.12.15.log
+    416 logs/querylog_hdb1_2026.12.15.log
+    410 logs/querylog_hdb2_2026.12.15.log
+   3378 logs/querylog_monitor1_2026.12.15.log
+   5251 logs/querylog_rdb1_2026.12.15.log
+    444 logs/querylog_rte1_2026.12.15.log
+    434 logs/querylog_wdb1_2026.12.15.log
+     26 logs/torqx_fxcapture-dexter_chainedtp1.log
+     18 logs/torqx_fxcapture-dexter_feed1.log
+    105 logs/torqx_fxcapture-dexter_gateway1.log
+     35 logs/torqx_fxcapture-dexter_hdb1.log
+     18 logs/torqx_fxcapture-dexter_hdb2.log
+    100 logs/torqx_fxcapture-dexter_monitor1.log
+     60 logs/torqx_fxcapture-dexter_rdb1.log
+     53 logs/torqx_fxcapture-dexter_rte1.log
+     18 logs/torqx_fxcapture-dexter_tickerplant1.log
+    161 logs/torqx_fxcapture-dexter_wdb1.log
+  11776 total
+
+$ grep analyst1 logs/querylog_gateway1_*.log | cut -d'|' -f1,3,4,5,7,9 | tail -4    # time|duration|event|status|user|query
+2026.12.15D22:01:17.922069593|0Nn|`pg|"b"|`analyst1|"(`.fx.getdata;`tablename`starttime`endtime`aggregations`grouping!(`trade;2026.12.15;2026.12.16;,`n`count`i;`date))"
+2026.12.15D22:01:17.922583341|0D00:00:00.000400318|`pg|"c"|`analyst1|"(`.fx.getdata;`tablename`starttime`endtime`aggregations`grouping!(`trade;2026.12.15;2026.12.16;,`n`count`i;`date))"
+2026.12.15D22:01:17.924627477|0Nn|`pg|"b"|`analyst1|"(`.gw.syncexec;\"select from bars where sym=`EURUSD\";`rte)"
+2026.12.15D22:01:17.924748302|0D00:00:00.000048306|`pg|"c"|`analyst1|"(`.gw.syncexec;\"select from bars where sym=`EURUSD\";`rte)"
+
+$ grep analyst1 logs/querylog_rdb1_*.log | cut -d'|' -f1,3,4,5,7,9 | tail -4    # time|duration|event|status|user|query
+2026.12.15D22:01:17.921423960|0D00:00:00.000002049|`pw|"c"|`|"(`analyst1;\"***\")"
+2026.12.15D22:01:17.921676595|0D00:00:00.000065088|`po|"c"|`analyst1|"14i"
+2026.12.15D22:01:17.925672592|0Nn|`pg|"b"|`analyst1|"select vwap:size wavg price by sym from trade"
+2026.12.15D22:01:17.925809555|0D00:00:00.000051071|`pg|"c"|`analyst1|"select vwap:size wavg price by sym from trade"
+
+$ grep analyst1 logs/querylog_hdb1_*.log | cut -d'|' -f1,3,4,5,7,9 | tail -4    # time|duration|event|status|user|query
+
+$ grep analyst1 logs/querylog_hdb2_*.log | cut -d'|' -f1,3,4,5,7,9 | tail -4    # time|duration|event|status|user|query
+2026.12.15D22:01:17.921803538|0D00:00:00.000002838|`pw|"c"|`|"(`analyst1;\"***\")"
+2026.12.15D22:01:17.921991406|0D00:00:00.000069782|`po|"c"|`analyst1|"12i"
+2026.12.15D22:01:17.925979338|0Nn|`pg|"b"|`analyst1|"select from dailysummary"
+2026.12.15D22:01:17.927575466|0D00:00:00.001535504|`pg|"c"|`analyst1|"select from dailysummary"
+
+$ tail -3 logs/torqx_${TORQXSTACKID}_wdb1.log
+2026.12.15D22:00:00.083047285 [INFO] [sort] end of day sort is now complete
+2026.12.15D22:00:30.314507793 [WARN] [servers] failed to open connection to :desktop-kri9mr6:31702: hop. OS reports: Connection refused
+2026.12.15D22:00:40.314815395 [WARN] [servers] failed to open connection to :desktop-kri9mr6:31702: hop. OS reports: Connection refused
+
+$ grep '22:01:17' logs/querylog_hdb1_*.log | cut -d'|' -f1,3,4,5,7,9   # the gateway's getdata shard, run as the gateway's user

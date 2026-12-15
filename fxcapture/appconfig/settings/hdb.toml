@@ -1,0 +1,3 @@
+# hdb1 and hdb2: two copies serving the same hdb/ directory; wdb1 reloads both at end of day
+dir = "hdb"
+connections = []

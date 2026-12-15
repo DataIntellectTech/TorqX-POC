@@ -1,0 +1,3 @@
+# tickerplant1: logs every message to tplog/ and publishes in 100ms batches (-t 100 in process.csv)
+tplogdir = "tplog"
+schemafile = "database.q"

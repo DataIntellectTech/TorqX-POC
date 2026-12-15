@@ -1,0 +1,10 @@
+$ torqx.sh stop feed1
+Tue Dec 15 22:03:34 UTC 2026
+stopping feed1 (pid 104225)...
+Tue Dec 15 22:04:44 UTC 2026
+$ grep "ALERT\|recovered" monitor log (new lines)
+2026.12.15D22:03:38.262594642 [ERROR] [alert] ALERT process.up on feed1: no handle connection
+2026.12.15D22:04:44.321492032 [ERROR] [alert] ALERT staleness.pairs on rdb1: stalepairs: AUDJPY, AUDNZD, AUDUSD, CADJPY, EURAUD, EURCAD, EURCHF, EURGBP, EURJPY, EURUSD, GBPCHF, GBPJPY, GBPUSD, NZDUSD, USDCAD, USDCHF, USDHKD, USDJPY, USDNOK, USDSGD
+$ torqx.sh start feed1
+starting feed1 (feed)... log: /home/dexter/tickdemo-final/fxcapture/logs/torqx_fxcapture-dexter_feed1.log
+2026.12.15D22:04:54.321728520 [INFO] [alert] recovered staleness.pairs on rdb1

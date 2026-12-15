@@ -1,0 +1,4 @@
+batches received in 30s: 495
+rows received: 1757
+exchange to subscriber, per batch worst row: median 0D00:00:00.121493112, 99th pct 0D00:00:00.138631817, max 0D00:00:01.854054888
+tickerplant stamp to subscriber: median 0D00:00:00.087940136, 99th pct 0D00:00:00.089049171, max 0D00:00:01.808854390

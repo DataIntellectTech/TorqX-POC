@@ -1,0 +1,29 @@
+$ q tests/snap.q -q tests/out/check2.snap
+snapshot at 2026.12.15D21:50:37.576448294: trades 5522, quotes 17822, complete bars 120
+$ torqx.sh restart rdb1; torqx.sh restart rte1
+stopping rdb1 (pid 104115)...
+starting rdb1 (rdb)... log: /home/dexter/tickdemo-final/fxcapture/logs/torqx_fxcapture-dexter_rdb1.log
+stopping rte1 (pid 104189)...
+starting rte1 (rte)... log: /home/dexter/tickdemo-final/fxcapture/logs/torqx_fxcapture-dexter_rte1.log
+$ q tests/gwtoday.q -q   # straight after the restart, then every 3s
+2026.12.15D21:50:40.782902313 gateway trade/quote 0 0  rdb1 trade/quote 5549 17915  match: 0
+2026.12.15D21:50:45.583810166 gateway trade/quote 0 0  rdb1 trade/quote 5636 18141  match: 0
+2026.12.15D21:50:48.606676295 gateway trade/quote 5670 18273  rdb1 trade/quote 5670 18273  match: 1
+2026.12.15D21:50:51.630254509 gateway trade/quote 5704 18394  rdb1 trade/quote 5704 18394  match: 1
+2026.12.15D21:50:54.651525814 gateway trade/quote 5735 18520  rdb1 trade/quote 5735 18520  match: 1
+$ q tests/compare.q -q tests/out/check2.snap
+cut-off time 2026.12.15D21:50:37.576448294
+rdb trades per pair match: 1  (5522 before, 5522 after)
+rdb quotes per pair match: 1  (17822 before, 17822 after)
+rte complete bars match exactly: 1  (120 before, 120 after)
+$ grep replay logs/torqx_${TORQXSTACKID}_rdb1.log logs/torqx_${TORQXSTACKID}_rte1.log | tail -4
+2026.12.15D21:44:01.500536971 [INFO] [subscribe] finished log file replay
+2026.12.15D21:50:39.697757341 [INFO] [subscribe] replaying the log file(s)
+2026.12.15D21:50:39.697940381 [INFO] [subscribe] replaying log file (10591;`:/home/dexter/tickdemo-final/fxcapture/tplog/tp2026.12.15)
+2026.12.15D21:50:39.712958240 [INFO] [subscribe] finished log file replay
+2026.12.15D21:50:40.781502682 [INFO] [subscribe] replaying log file (6578;`:tplog/chainedtp1_2026.12.15)
+2026.12.15D21:50:40.877956938 [INFO] [subscribe] finished log file replay
+2026.12.15D21:50:40.878100044 [INFO] [rte] subscribed to chainedtp; replayed 140 bars
+$ q tests/bars.q -q
+complete bars before 2026.12.15D22:01:00.000000000: rte 20, recalculated 20
+open, high, low, close, volume, trade count identical: 1; vwap within 1e-9: 1

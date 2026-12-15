@@ -1,0 +1,37 @@
+$ date -u
+Tue Dec 15 21:44:00 UTC 2026
+$ bin/fx.sh start
+started tickerplant1 on 31700
+started chainedtp1 on 31701
+started hdb1 on 31702
+started hdb2 on 31703
+started rdb1 on 31704
+started wdb1 on 31705
+started rte1 on 31706
+started feed1 on 31707
+started gateway1 on 31708
+started monitor1 on 31709
+$ bin/fx.sh status
+PROCESS       PROCTYPE     STATUS  PID     PORT   
+tickerplant1  tickerplant  up      103973  31700  
+chainedtp1    chainedtp    up      104009  31701  
+hdb1          hdb          up      104043  31702  
+hdb2          hdb          up      104079  31703  
+rdb1          rdb          up      104115  31704  
+wdb1          wdb          up      104151  31705  
+rte1          rte          up      104189  31706  
+feed1         feed         up      104225  31707  
+gateway1      gateway      up      104261  31708  
+monitor1      monitor      up      104303  31709  
+
+PROCESS        PORT   ANSWERS
+tickerplant1   31700  yes
+chainedtp1     31701  yes
+hdb1           31702  yes
+hdb2           31703  yes
+rdb1           31704  yes
+wdb1           31705  yes
+rte1           31706  yes
+feed1          31707  yes
+gateway1       31708  yes
+monitor1       31709  yes
