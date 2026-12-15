@@ -79,6 +79,7 @@ rolltimeoffset = "0D17:00:00"   # a string; it becomes a timespan
 
 - **Partition D starts at `rolltimeoffset` on D in `rolltimezone`,** so `"0D17:00:00"` labels each day by its **start** date.
 - **FX trade date:** the day that starts at 17:00 New York on D-1 is trade date D. Use **`rolltimeoffset = "-0D07:00:00"`**: it rolls at the same moment and labels the new day D+1. The docs' 17:00 NY examples give the start-date label.
+- **`getdata` by date uses calendar days, whatever the roll** (`di/dataaccess/dataaccess.md`). With an FX roll, a `starttime`/`endtime` date D gives D 00:00–24:00 UTC, not trade date D. Query with timestamps, or convert a trade date to its bounds with `di.eodtime` in a small gateway wrapper.
 - The WDB starts on the host's local `.z.D` and moves to the tickerplant's date once it subscribes. That's harmless, but expect a stray partition date in its first log lines on a host far from UTC.
 
 ## Custom processes (feed, RTE)
@@ -105,7 +106,7 @@ Write them as `torqx-app` shows (`code/processes/<proctype>.q`, a `\d .<proctype
 ## Starting the stack
 
 - **`torqx.sh start` doesn't wait for init, and `status` only checks the pid.** A process is ready once `` result`procname `` answers over IPC. A small wrapper script should: check kdb-x, check the ports are free, `torqx.sh start`, then poll every port until each answers with its procname.
-- **Query logs** are on by default (`[querylog]`, into `logs/`). For out/err files in the app, add `[logroll]` with `enabled = true` and `dir = "logs"`.
+- **Query logs** are on by default (`[querylog]`, into `logs/`). They record each query with `.Q.s1`, which cuts at the console width (79 characters by default), so add `-c 25 2000` to the `extras` column of the gateway, RDB and HDB rows to keep `getdata` requests whole. For out/err files in the app, add `[logroll]` with `enabled = true` and `dir = "logs"`.
 
 ## Proving it works
 

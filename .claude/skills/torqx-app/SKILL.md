@@ -96,7 +96,7 @@ Run from the app directory (it sources `./setenv.sh`, or `$SETENV`):
 - **No symbols:** they arrive as strings. Normalise at the point of use: `assym:{[x] $[11h=abs type x;x;`$x]}`, and `asstring` likewise. Don't `enlist` a string separator.
 - **No timespans/datetimes:** write `"0D00:00:10"` as a string, or seconds, and convert in code.
 - **No inline tables, dotted keys or `[[arrays]]`.**
-- **`rolltimeoffset`:** a timespan TOML can't express. Use a `.q` settings file.
+- **`rolltimeoffset`:** TOML has no timespan, so write it as a string (`rolltimeoffset = "0D17:00:00"`); the tickerplants and the gateway convert it.
 
 ## Custom process types (`code/processes/<proctype>.q`)
 
