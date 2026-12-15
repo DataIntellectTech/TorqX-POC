@@ -82,7 +82,7 @@ Write them as `torqx-app` shows (`code/processes/<proctype>.q`, a `\d .<proctype
 - **A global in a q-sql `where` clause resolves at root, not in the block's namespace.** Copy it to a local first: `c:window; select from t where time>c`.
 - **TOML gives strings where `.q` settings give symbols.** Normalise with `assym:{[x] $[11h=abs type x;x;`$x]}`.
 - **Publishing:** `neg[h](`.u.upd;t;value flip rows)`, with the columns in `database.q` order, less `time` (the tickerplant stamps it). Keep any source timestamp in its own column so latency can be measured.
-- **Subscribing:** after `(deps[`servers]`startup)[config]` and `waitfortype`, set the root `upd` (`` @[`.;`upd;:;upd] ``) and the root `.u.end`, then subscribe through `di.subscriptions` with replay on. `upd` gets a table live and a list of columns on replay. Reset in-memory state in `.u.end`.
+- **Subscribing:** after `(deps[`servers]`startup)[config]` and `waitfortype`, set the root `upd` (`` @[`.;`upd;:;upd] ``) and the root `.u.end`, then subscribe through `di.subscriptions` with replay on, as `di.torq.proc.rdb` does: ``.sub.subscribe[tabs;syms;1b;1b;first .sub.getsubscriptionhandles[tptype;`;()!()]]``. `upd` gets a table live and a list of columns on replay. Reset in-memory state in `.u.end`.
 - **Fast timer jobs:** set `timerlogcall = false`, or every run of the job is written to the query log.
 
 ## Monitor
@@ -90,7 +90,7 @@ Write them as `torqx-app` shows (`code/processes/<proctype>.q`, a `\d .<proctype
 `appconfig/monitorconfig.csv` is pipe-separated: `family|metric|process|query|resultchecker|params|period|runtime`. The built-in checkers are `checkcount`, `queuecheck`, `truefalse` and `resulttrue`; see `di/torq/proc/monitor/monitor.md`.
 
 - **The monitor doesn't log a failed check;** it only writes `checkstatus`. To get alerts in the log, wrap a built-in checker in app code that calls it and logs failures.
-- A dead process is noticed through heartbeats. For faster alerts, lower `heartbeatpublishinterval` and `heartbeatcheckinterval` (defaults 30s and 10s).
+- A dead process is noticed through heartbeats. For faster alerts, lower `heartbeatpublishinterval` and `heartbeatcheckinterval` (defaults 30s and 10s). **Tickerplants publish no heartbeats** (`heartbeatexcludetypes`), so add a process-up check in `monitorconfig.csv` for them.
 
 ## Starting the stack
 
