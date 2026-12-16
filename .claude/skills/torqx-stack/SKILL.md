@@ -44,7 +44,7 @@ description: >
   - classic: `chainedtp` with `createlogfile = true` (so its subscribers can replay) and `pubinterval = "0D00:00:00"` (tick by tick);
   - segmented: proctype `segmentedchainedtp` with `sctpchainedtp = true`, `sctploggingmode = "create"`, `sctpreplay = true`. **Not `parent` mode:** a subscriber can then replay a message twice (`di/subscriptions/subscriptions.md`).
 - **WDB:** `mode = "saveandsort"`, `savedir`, `hdbdir`, `replaylog = true`, `settimer`, `reloadorder = "hdb rdb"`, `hdbtypes`/`rdbtypes`/`gatewaytypes`. Flush thresholds go in `[numtab]` per table; its built-in defaults beat `numrows` for trade and quote. An end-of-day hook is `postreplay:{[hdbdir;pt] ...}` in a `.q` settings file (functions can't go in TOML); it runs after the move into the HDB and before the reloads.
-- **HDB `dir`:** a string `dir` must keep its leading colon (`dir = ":hdb"`), or leave the built-in `` `:hdb ``. The directory must exist before the hdb starts, so create it in the start script.
+- **HDB `dir`:** a string `dir` works with or without a leading colon (`dir = "hdb"`). The directory must exist before the hdb starts, so create it in the start script.
 - **Gateway:** sync `getdata`/`syncexec` need `synccallsallowed = true` (default false). With several servers of one type, the second is failover, not load sharing. On connect the gateway asks every backend for `.proc.getattributes[]`; a custom backend without it logs an `"e"` row in its query log, which is harmless.
 
 ## process.csv
@@ -62,16 +62,16 @@ Rows start in order: tickerplants first, then their subscribers, the gateway aft
 
 ## End of day and timezones
 
-Put the roll settings in the app's **`default.toml`**: the tickerplants, the WDB, the gateway (`di.dataaccess`) and anything using `di.eodtime` all read them. For example, a 17:00 New York roll:
+Put the roll settings in the app's **`default.toml`**: the tickerplants, the WDB, the gateway (`di.dataaccess`) and anything using `di.eodtime` all read them. For example, a 06:00 London roll:
 
 ```toml
-rolltimezone = "America/New_York"
+rolltimezone = "Europe/London"
 datatimezone = "GMT"            # the tickerplant stamps UTC
-rolltimeoffset = "0D17:00:00"   # a string; it becomes a timespan
+rolltimeoffset = "0D06:00:00"   # a string; it becomes a timespan
 ```
 
 - **Partition D starts at `rolltimeoffset` on D in `rolltimezone`,** so a positive offset labels each day by the date it **starts**.
-- **To label a day by the date it ends,** use a negative offset. For example, in FX the day that starts at 17:00 New York on D-1 is trade date D: `rolltimeoffset = "-0D07:00:00"` rolls at the same moment and labels that day D.
+- **To label a day by the date it ends,** use a negative offset.
 - **`getdata` by date uses calendar days, whatever the roll** (`di/dataaccess/dataaccess.md`). With a non-midnight roll, a `starttime`/`endtime` date D gives D 00:00–24:00 UTC, not the trading day D. Query with timestamps, or convert a trading date to its bounds with `di.eodtime` in a small gateway wrapper.
 - The WDB starts on the host's local `.z.D` and moves to the tickerplant's date once it subscribes. That's harmless, but expect a stray partition date in its first log lines on a host far from UTC.
 
