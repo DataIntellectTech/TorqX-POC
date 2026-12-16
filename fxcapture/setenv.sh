@@ -3,7 +3,7 @@
 dirpath="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # the kdbx-modules checkout (framework and modules); never copied into the app
-export TORQXHOME="$dirpath/../kdbx-modules"
+export TORQXHOME="$dirpath/../../kdbx-modules"
 export TORQXAPPCONFIG="$dirpath/appconfig"
 export TORQXAPPHOME="$dirpath"
 export TORQXDATAHOME="$dirpath"
