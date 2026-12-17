@@ -25,7 +25,7 @@ A TorqX app is config plus a little custom code. The framework (`di.torq`, `di.t
   deps.toml                 minimum versions of the di.* modules the app uses
   database.q                tickerplant schema (unkeyed tables, time,sym first)
   appconfig/process.csv     host,port,proctype,procname
-  appconfig/settings/       default / <proctype> / <procname> as .toml (or .q)
+  appconfig/settings/       default / <proctype> / <procname> as .toml (.q only for a function)
   appconfig/housekeeping.csv
   code/processes/<proctype>.q   custom process types
   code/common/ code/<proctype>/ code/<procname>/   extra app code (see below)
