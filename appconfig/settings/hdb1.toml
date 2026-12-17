@@ -1,2 +1,6 @@
-dir = ":hdb_empty"
 connections = []
+
+[logroll]
+enabled = true
+dir = "logs"
+
