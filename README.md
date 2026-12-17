@@ -167,10 +167,10 @@ TorqX-POC/
 ├── appconfig/
 │   ├── process.csv               # process registry (FSP: appconfig/process.csv)
 │   └── settings/                 # per-process config  (FSP: appconfig/settings/)
-│       ├── default.toml  default.q            #   app-wide defaults      (FSP: default.q)
-│       ├── tickerplant1.toml  tickerplant1.q  #   per-process settings   (FSP: tickerplant.q, rdb.q, ...)
-│       ├── rdb1.toml  rdb1.q  wdb1.toml  wdb1.q  gateway1.toml  gateway1.q  ...
-│       │                                      #   each .toml has a .q twin - keep one (§7)
+│       ├── default.toml                       #   app-wide defaults      (FSP: default.q)
+│       ├── tickerplant1.toml                  #   per-process settings   (FSP: tickerplant.q, rdb.q, ...)
+│       ├── rdb1.toml  wdb1.toml  gateway1.toml  ...
+│       │                                      #   .toml; a .q only for a setting that is a function (§7)
 └── code/
     └── processes/
         ├── feed.q                # custom process  (FSP: code/tick/feed.q)
@@ -187,7 +187,7 @@ finds everything where they expect it.
 | Aspect | FSP | TorqX-POC |
 |---|---|---|
 | Framework code | copied into the project (`code/`) | **zero-copy** — points at installed `kdbx-modules/` via `TORQXHOME` |
-| Settings format | `.q` (executable) | **`.toml`** (inert data) or `.q` — both shipped, keep one (§7) |
+| Settings format | `.q` (executable) | **`.toml`** (inert data); `.q` only for a setting that is a function (§7) |
 | Process behaviour | `code/processes/<proctype>.q` | built-ins are `di.*` **modules**; only app-specific procs are files |
 | Dependencies | implicit | explicit **`deps.toml`**, version-checked at startup (§8) |
 | Tickerplant | segmented (STP) | segmented (`stp1`, chained `sctp1`); classic TP by config (§12) |
@@ -431,28 +431,18 @@ grep "publishing every" /tmp/torqx_${TORQXSTACKID}_feed1.log | tail -1
 # (revert:  sed -i 's/publishperiod = 2/publishperiod = 1/' appconfig/settings/feed1.toml)
 ```
 
-**Pick a format: every settings file ships as a `.toml` and a `.q`.** Each `appconfig/settings/<name>.toml`
-has an equivalent `<name>.q` beside it. Keep whichever format you prefer and delete the other. While
-both are present, `.toml` wins any key both set, so an edit to the `.q` has no effect until its
-`.toml` is gone. A `.q` settings file is flat `name:value` lines, one per setting, with `/` comments;
-values are ordinary q (symbols, timespans, dicts). Parse a pair and compare:
+**Settings are `.toml`; a `.q` only for a setting that is a function.** TOML can't hold a function, so a
+setting such as a wdb's end-of-day hook goes in a `<name>.q` beside `<name>.toml`, holding just that
+setting. A `.q` settings file is flat `name:value` lines with `/` comments, values in ordinary q:
 
-```bash
-q -q <<'EOF'
-cfg:use`di.torq.config;
--1 "--- .q settings ---"; show cfg.parsefile "appconfig/settings/rdb1.q";
--1 "--- .toml settings ---"; show cfg.parsefile "appconfig/settings/rdb1.toml";
-\\
-EOF
-#> --- .q settings ---
-#> tickerplanttypes| `segmentedchainedtp   hdbdir| `hdb   replaylog| 1b   reloadenabled| 1b  ...
-#> --- .toml settings ---
-#> tickerplanttypes| "segmentedchainedtp"   hdbdir| "hdb"  replaylog| 1b   reloadenabled| 1b  ...
+```q
+/ for example, appconfig/settings/wdb1.q (this POC needs none)
+postreplay:{[hdbdir;pt] .app.dailysummary[hdbdir;pt]}
 ```
 
-Same keys; the difference is value *type*. TOML has no symbol or timespan type, so it gives strings
-where the `.q` gives `` `hdb `` or `0D00:00:10`. Modules normalise at point of use, so the same module
-code reads either format.
+Both files are read, and `.toml` wins any key both set, so keep each setting in one of them. TOML has
+no symbol or timespan type, so it gives strings where q would give `` `hdb `` or `0D00:00:10`; modules
+normalise at point of use, so the same module code reads either format.
 
 ---
 
